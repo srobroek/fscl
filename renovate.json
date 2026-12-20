@@ -1,15 +1,20 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
-  "labels": ["dependencies"],
+  "extends": ["github>sjors-agentic/ci-workflows//renovate/default"],
   "packageRules": [
     {
-      "description": "Actual releases API, client, and server together. Ship every release as its own PR, pinned exact, grouped with the docs' server image tag so the pair stays matched.",
+      "description": "Actual releases API, client, and server: pinned exact, with priority.",
       "matchPackageNames": ["@actual-app/api", "actualbudget/actual-server"],
-      "groupName": "actual",
       "rangeStrategy": "pin",
       "separateMinorPatch": false,
       "prPriority": 10
+    },
+    {
+      "description": "Group the Actual API and the docs' server image tag for the selected stable release, so the pair stays matched. Stable versions only, and not vulnerability fixes: a group takes its labels, approval and automerge policy from all its members.",
+      "matchPackageNames": ["@actual-app/api", "actualbudget/actual-server"],
+      "matchCurrentVersion": "!/^[^0-9]*0(\\.|$)/",
+      "matchJsonata": ["$not(isVulnerabilityAlert = true)"],
+      "groupName": "actual"
     }
   ],
   "customManagers": [
